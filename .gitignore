@@ -112,3 +112,5 @@ vite.config.ts.timestamp-*
 
 # Misc
 *.pem
+design_handoff_liquid_glass/
+quietkit-design-snapshot.html

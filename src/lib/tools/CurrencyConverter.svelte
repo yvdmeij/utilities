@@ -15,27 +15,25 @@
   import Select from '../components/glass/Select.svelte';
   import ToolPage from '../components/glass/ToolPage.svelte';
   import { design } from '../design.svelte';
-  import { CURRENCIES, CURRENCY_SIGNS, fetchRates, type RateData } from '../currency';
+  import {
+    CURRENCIES,
+    CURRENCY_SIGNS,
+    fetchAndCacheRates,
+    type RateData,
+    readCachedRates,
+    readSourceChoice,
+    SOURCE_KEY,
+    today,
+  } from '../currency';
   import { i18n, LANG_CONFIG, locale, type RateSource, t } from '../i18n.svelte';
   import { copy, toast } from '../toast';
 
-  const CACHE_KEY = 'quietkit:currency';
   const ROWS_KEY = 'quietkit:currency:rows';
   const FAVORITES_KEY = 'quietkit:currency:favorites';
-  const SOURCE_KEY = 'quietkit:currency:source';
   const SOURCES: { id: RateSource; name: string }[] = [
     { id: 'erapi', name: 'ExchangeRate-API' },
     { id: 'norgesbank', name: 'Norges Bank' },
   ];
-
-  function readSource(): RateSource | null {
-    try {
-      const stored = localStorage.getItem(SOURCE_KEY);
-      return SOURCES.some((s) => s.id === stored) ? (stored as RateSource) : null;
-    } catch {
-      return null;
-    }
-  }
 
   function writeSource(id: RateSource | null) {
     try {
@@ -107,7 +105,7 @@
   const config = $derived(LANG_CONFIG[i18n.lang]);
 
   // The language picks a default source; the user can switch it on this page.
-  let source = $state<RateSource>(readSource() ?? LANG_CONFIG[i18n.lang].source);
+  let source = $state<RateSource>(readSourceChoice() ?? LANG_CONFIG[i18n.lang].source);
   let lastLang = i18n.lang;
   let amount = $state('1');
   let from = $state(LANG_CONFIG[i18n.lang].baseCurrency);
@@ -174,22 +172,6 @@
     [row.from, row.to] = [row.to, row.from];
   }
 
-  // Local YYYY-MM-DD so the cache turns over once per calendar day.
-  function today(): string {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  }
-
-  // Each source has its own cache entry, so switching language never mixes base currencies.
-  function readCache(src: RateSource): ({ date: string } & RateData) | null {
-    try {
-      const raw = localStorage.getItem(`${CACHE_KEY}:${src}`);
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
-  }
-
   // Apply fetched rates, unless the source changed while the request was in flight.
   function applyRates(src: RateSource, data: RateData): boolean {
     if (src !== source) return false;
@@ -207,18 +189,12 @@
   }
 
   async function fetchAndCache(src: RateSource, fresh = false): Promise<void> {
-    const data = await fetchRates(src, fresh);
-    if (!applyRates(src, data)) return;
-    try {
-      localStorage.setItem(`${CACHE_KEY}:${src}`, JSON.stringify({ date: today(), ...data }));
-    } catch {
-      // Ignore storage failures (private mode, quota) — rates still work this session.
-    }
+    applyRates(src, await fetchAndCacheRates(src, fresh));
   }
 
   async function loadRates() {
     const src = source;
-    const cached = readCache(src);
+    const cached = readCachedRates(src);
 
     // Show whatever we have cached straight away — even if it's from a previous
     // day — so the app is usable immediately. This matters most for the iOS

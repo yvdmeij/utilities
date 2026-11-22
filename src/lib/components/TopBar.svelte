@@ -82,7 +82,6 @@
       </label>
       {/if}
       <div class="qk-topbar-end">
-        <LanguageMenu />
         <button
           class="qk-ibtn"
           onclick={() => onToggleDark?.()}
@@ -95,6 +94,7 @@
             <Moon size={18} strokeWidth={1.75} />
           {/if}
         </button>
+        <LanguageMenu />
         {@render left?.()}
       </div>
     </div>

@@ -1,4 +1,4 @@
-import type { RateSource } from './i18n.svelte';
+import { i18n, LANG_CONFIG, type RateSource } from './i18n.svelte';
 
 // English names and signs are hardcoded fallbacks; the dropdown shows localized
 // names via Intl.DisplayNames. A currency only appears if the active source has a rate.
@@ -171,4 +171,84 @@ export async function fetchRates(
   } finally {
     clearTimeout(timer);
   }
+}
+
+// --- Shared cache ---
+// The home page prefetches rates in the background, so the converter opens instantly
+// and still has rates if it is first opened offline.
+
+const CACHE_KEY = 'quietkit:currency';
+export const SOURCE_KEY = 'quietkit:currency:source';
+export const RATE_SOURCES: RateSource[] = ['erapi', 'norgesbank'];
+
+export type CachedRates = { date: string } & RateData;
+
+/** Local YYYY-MM-DD, so the cache turns over once per calendar day. */
+export function today(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** Each source has its own cache entry, so switching language never mixes base currencies. */
+export function readCachedRates(source: RateSource): CachedRates | null {
+  try {
+    const raw = localStorage.getItem(`${CACHE_KEY}:${source}`);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedRates(source: RateSource, data: RateData): void {
+  try {
+    localStorage.setItem(
+      `${CACHE_KEY}:${source}`,
+      JSON.stringify({ date: today(), ...data }),
+    );
+  } catch {
+    // Ignore storage failures (private mode, quota) — rates still work this session.
+  }
+}
+
+/** The user's explicit source choice, if any; otherwise the language default applies. */
+export function readSourceChoice(): RateSource | null {
+  try {
+    const stored = localStorage.getItem(SOURCE_KEY) as RateSource | null;
+    return stored && RATE_SOURCES.includes(stored) ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+const inflight = new Map<RateSource, Promise<RateData>>();
+
+/**
+ * Fetch and cache rates. A normal request joins one already in flight for the same
+ * source (e.g. the background prefetch), so opening the converter never fetches twice.
+ */
+export function fetchAndCacheRates(
+  source: RateSource,
+  fresh = false,
+): Promise<RateData> {
+  const pending = inflight.get(source);
+  if (pending && !fresh) return pending;
+  const request = fetchRates(source, fresh)
+    .then((data) => {
+      writeCachedRates(source, data);
+      return data;
+    })
+    .finally(() => {
+      if (inflight.get(source) === request) inflight.delete(source);
+    });
+  inflight.set(source, request);
+  return request;
+}
+
+/** Background fetch for the active source; does nothing if today's rates are cached. */
+export function prefetchRates(): void {
+  const source = readSourceChoice() ?? LANG_CONFIG[i18n.lang].source;
+  if (readCachedRates(source)?.date === today()) return;
+  fetchAndCacheRates(source).catch(() => {
+    // Offline or source down — the converter falls back to older cached rates.
+  });
 }

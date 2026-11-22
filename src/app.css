@@ -369,7 +369,8 @@ textarea {
   grid-template-columns: 1fr minmax(0, 300px) 1fr;
   align-items: center;
   gap: 16px;
-  padding: 16px 32px;
+  /* Background spans the window; logo and actions line up with .content-inner (1000px). */
+  padding: 16px max(32px, calc((100% - 1000px) / 2));
   background: color-mix(in srgb, var(--bg-canvas) 80%, transparent);
   backdrop-filter: blur(6px);
 }
@@ -479,9 +480,7 @@ textarea {
   text-align: center;
 }
 .page-head.home-head {
-  padding-bottom: 36px;
   margin-bottom: 56px;
-  border-bottom: 1px solid var(--border);
   text-align: center;
 }
 .eyebrow {

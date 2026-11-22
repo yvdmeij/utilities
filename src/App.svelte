@@ -28,19 +28,44 @@
     localStorage.setItem('theme', dark ? 'dark' : 'light');
   });
 
-  function navigate(id: string, extra?: { cat?: string }) {
+  const VIEWS = ['home', 'currency', 'color', 'converter', 'guid', 'timer', 'counter', 'case', 'base64', 'html2md'];
+  const viewFromHash = () => {
+    const id = location.hash.slice(1);
+    return VIEWS.includes(id) ? id : 'home';
+  };
+
+  // Each tool gets a history entry, so swipe-back / the back button return to the previous view.
+  view = viewFromHash();
+  history.replaceState({ view, cat: convCat, depth: 0 }, '');
+
+  function show(id: string, cat?: string) {
     query = '';
-    if (id === 'converter' && extra?.cat) convCat = extra.cat;
+    if (id === 'converter' && cat) convCat = cat;
     view = id;
     window.scrollTo(0, 0);
   }
+
+  function navigate(id: string, extra?: { cat?: string }) {
+    if (id === view && !(id === 'converter' && extra?.cat && extra.cat !== convCat)) return;
+    show(id, extra?.cat);
+    history.pushState({ view: id, cat: convCat, depth: (history.state?.depth ?? 0) + 1 }, '', id === 'home' ? location.pathname + location.search : `#${id}`);
+  }
+
+  window.addEventListener('popstate', (e) => {
+    const s = e.state as { view?: string; cat?: string } | null;
+    show(s?.view && VIEWS.includes(s.view) ? s.view : viewFromHash(), s?.cat);
+  });
 
   function onQuery(q: string) {
     query = q;
     if (view !== 'home') view = 'home';
   }
 
-  const back = () => navigate('home');
+  // Back from a tool: step back in history if we came from home, so swipe-back and the in-app button agree.
+  const back = () => {
+    if ((history.state?.depth ?? 0) > 0) history.back();
+    else navigate('home');
+  };
   const glass = $derived(design.current === 'glass');
 </script>
 

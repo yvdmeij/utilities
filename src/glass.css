@@ -357,6 +357,7 @@ a:hover {
   opacity: 1;
   transform: none;
 }
+.qk-tile:active::before,
 .qk-tile:active::after {
   transform: scale(0.97);
 }
@@ -1250,14 +1251,18 @@ input.qk-list-val:focus {
 }
 .qk-tile-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+  max-width: 960px;
+  margin: 0 auto;
 }
 .qk-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 6px;
+  align-items: center;
+  align-content: center;
   padding: 22px 20px;
   border-radius: 24px;
   text-align: left;
@@ -1271,7 +1276,7 @@ input.qk-list-val:focus {
   flex: none;
 }
 .qk-tile .qk-ico {
-  margin-bottom: 12px;
+  grid-row: 1 / span 2;
 }
 .qk-tile-name {
   font-size: 15px;
@@ -1280,6 +1285,10 @@ input.qk-list-val:focus {
   color: var(--ink);
 }
 .qk-tile-desc {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1311,17 +1320,10 @@ input.qk-list-val:focus {
     margin: 0 auto;
   }
   .qk-tile {
-    display: grid;
     grid-template-columns: 22px minmax(0, 1fr);
-    column-gap: 16px;
     row-gap: 4px;
-    align-items: center;
     padding: 14px 12px;
     border-radius: 18px;
-  }
-  .qk-tile .qk-ico {
-    grid-row: 1 / span 2;
-    margin: 0;
   }
   .qk-home-head {
     margin: 8px 0 28px;
