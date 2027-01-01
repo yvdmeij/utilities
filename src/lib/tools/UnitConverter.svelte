@@ -2,9 +2,9 @@
   import { ArrowLeft, ArrowLeftRight, ArrowUpDown, Copy } from 'lucide-svelte';
   import Button from '../components/Button.svelte';
   import Segmented from '../components/Segmented.svelte';
-  import Seg from '../components/glass/Seg.svelte';
-  import Select from '../components/glass/Select.svelte';
-  import ToolPage from '../components/glass/ToolPage.svelte';
+  import Seg from '../components/soft/Seg.svelte';
+  import Select from '../components/soft/Select.svelte';
+  import ToolPage from '../components/soft/ToolPage.svelte';
   import { design } from '../design.svelte';
   import { locale, type MessageKey, t } from '../i18n.svelte';
   import { copy } from '../toast';
@@ -67,7 +67,7 @@
   }
 </script>
 
-{#if design.current === 'glass'}
+{#if design.current === 'soft'}
   <ToolPage {onBack} eyebrow={t('eyebrow.convert')} title={t('unit.title')}>
     <div class="qk-card">
       <Seg

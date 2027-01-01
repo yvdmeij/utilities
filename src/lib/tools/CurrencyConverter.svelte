@@ -12,8 +12,8 @@
   } from 'lucide-svelte';
   import { untrack } from 'svelte';
   import Button from '../components/Button.svelte';
-  import Select from '../components/glass/Select.svelte';
-  import ToolPage from '../components/glass/ToolPage.svelte';
+  import Select from '../components/soft/Select.svelte';
+  import ToolPage from '../components/soft/ToolPage.svelte';
   import { design } from '../design.svelte';
   import {
     CURRENCIES,
@@ -274,9 +274,9 @@
   const result = $derived.by(() => convert(amount, from, to));
 
   const fmt = (x: number) =>
-    x.toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+    x.toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  // Glass design: the "other conversions" list shows favorites, or a few common
+  // Soft design: the "other conversions" list shows favorites, or a few common
   // currencies when there are none, excluding the pair already shown.
   const FALLBACK_OTHERS = ['EUR', 'USD', 'GBP', 'NOK', 'SEK', 'JPY', 'DKK', 'CHF'];
   const others = $derived(
@@ -293,8 +293,8 @@
   }
 </script>
 
-{#if design.current === 'glass'}
-  {#snippet glassOptions()}
+{#if design.current === 'soft'}
+  {#snippet softOptions()}
     {#if shownFavorites.length}
       <optgroup label={t('currency.favorites')}>
         {#each shownFavorites as c (c)}
@@ -327,7 +327,7 @@
       <div class="qk-swap-row">
         <div class="qk-field">
           <span class="qk-label">{t('common.from')}</span>
-          <Select bind:value={from} label={t('common.from')}>{@render glassOptions()}</Select>
+          <Select bind:value={from} label={t('common.from')}>{@render softOptions()}</Select>
         </div>
         <button
           class="qk-swap"
@@ -339,7 +339,7 @@
         </button>
         <div class="qk-field">
           <span class="qk-label">{t('common.to')}</span>
-          <Select bind:value={to} label={t('common.to')}>{@render glassOptions()}</Select>
+          <Select bind:value={to} label={t('common.to')}>{@render softOptions()}</Select>
         </div>
       </div>
       <div class="qk-divider"></div>
@@ -364,7 +364,7 @@
             <RefreshCw size={16} strokeWidth={1.75} />{t('currency.retry')}
           </button>
         {:else}
-          <div class="qk-actions" style="gap:2px">
+          <div class="qk-actions">
             <button
               class="qk-ibtn {favorites.includes(to) ? 'on' : ''}"
               onclick={() => toggleFavorite(to)}

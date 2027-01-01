@@ -50,7 +50,7 @@
   </svg>
 {/snippet}
 
-{#if design.current === 'glass'}
+{#if design.current === 'soft'}
   <header class="qk-topbar-wrap">
     <div class="qk-topbar" class:no-search={!SHOW_SEARCH}>
       <button class="qk-brand" onclick={() => onHome?.()} aria-label={t('top.home')}>

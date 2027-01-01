@@ -3,7 +3,7 @@
   import { toasts } from '../toast';
 </script>
 
-{#if design.current === 'glass'}
+{#if design.current === 'soft'}
   <div class="qk-toasts">
     {#each $toasts as t (t.id)}
       {@const Icon = t.icon}

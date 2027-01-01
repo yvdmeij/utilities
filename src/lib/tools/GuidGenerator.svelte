@@ -2,8 +2,8 @@
   import { ArrowLeft, Check, Copy, RefreshCw } from 'lucide-svelte';
   import Button from '../components/Button.svelte';
   import Segmented from '../components/Segmented.svelte';
-  import Seg from '../components/glass/Seg.svelte';
-  import ToolPage from '../components/glass/ToolPage.svelte';
+  import Seg from '../components/soft/Seg.svelte';
+  import ToolPage from '../components/soft/ToolPage.svelte';
   import { design } from '../design.svelte';
   import { t } from '../i18n.svelte';
   import { copy } from '../toast';
@@ -43,7 +43,7 @@
   }
 </script>
 
-{#if design.current === 'glass'}
+{#if design.current === 'soft'}
   <ToolPage {onBack} eyebrow={t('eyebrow.generate')} title={t('guid.title')}>
     <div class="qk-card">
       <div class="qk-row-between" style="align-items:flex-end">

@@ -19,55 +19,55 @@ import type { IconComponent } from './types';
 export interface Tool {
   id: string;
   icon: IconComponent;
-  /** Icon used by the Glass design. */
-  glassIcon: IconComponent;
+  /** Icon used by the Soft design. */
+  softIcon: IconComponent;
 }
 
 export const TOOLS: Tool[] = [
   {
     id: 'currency',
     icon: Banknote,
-    glassIcon: Coins,
+    softIcon: Coins,
   },
   {
     id: 'color',
     icon: Palette,
-    glassIcon: Pipette,
+    softIcon: Pipette,
   },
   {
     id: 'converter',
     icon: Ruler,
-    glassIcon: Ruler,
+    softIcon: Ruler,
   },
   {
     id: 'guid',
     icon: Fingerprint,
-    glassIcon: Hash,
+    softIcon: Hash,
   },
   {
     id: 'timer',
     icon: Timer,
-    glassIcon: Timer,
+    softIcon: Timer,
   },
   {
     id: 'counter',
     icon: Pilcrow,
-    glassIcon: TextAlignStart,
+    softIcon: TextAlignStart,
   },
   {
     id: 'case',
     icon: CaseSensitive,
-    glassIcon: CaseSensitive,
+    softIcon: CaseSensitive,
   },
   {
     id: 'base64',
     icon: Binary,
-    glassIcon: Binary,
+    softIcon: Binary,
   },
   {
     id: 'html2md',
     icon: FileCode,
-    glassIcon: FileCode,
+    softIcon: FileCode,
   },
 ];
 

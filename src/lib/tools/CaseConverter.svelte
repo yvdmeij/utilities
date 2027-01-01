@@ -2,9 +2,9 @@
   import { ArrowLeft, Copy } from 'lucide-svelte';
   import Button from '../components/Button.svelte';
   import Segmented from '../components/Segmented.svelte';
-  import Output from '../components/glass/Output.svelte';
-  import Seg from '../components/glass/Seg.svelte';
-  import ToolPage from '../components/glass/ToolPage.svelte';
+  import Output from '../components/soft/Output.svelte';
+  import Seg from '../components/soft/Seg.svelte';
+  import ToolPage from '../components/soft/ToolPage.svelte';
   import { design } from '../design.svelte';
   import { t } from '../i18n.svelte';
   import { copy } from '../toast';
@@ -32,7 +32,7 @@
   const out = $derived((transforms.find((tr) => tr.id === mode) ?? transforms[0]).fn(text));
 </script>
 
-{#if design.current === 'glass'}
+{#if design.current === 'soft'}
   <ToolPage {onBack} eyebrow={t('eyebrow.transform')} title={t('case.title')}>
     <div class="qk-card">
       <Seg

@@ -66,7 +66,7 @@
     if ((history.state?.depth ?? 0) > 0) history.back();
     else navigate('home');
   };
-  const glass = $derived(design.current === 'glass');
+  const soft = $derived(design.current === 'soft');
 </script>
 
 {#snippet tool()}
@@ -107,37 +107,7 @@
   </TopBar>
 {/snippet}
 
-{#if glass}
-  <!-- Refraction filter for the liquid glass (Chromium only; see design.svelte.ts). -->
-  <svg class="qk-refract-defs" aria-hidden="true">
-    <defs>
-      <filter
-        id="qk-refract"
-        x="-10%"
-        y="-10%"
-        width="120%"
-        height="120%"
-        color-interpolation-filters="sRGB"
-      >
-        <feTurbulence
-          type="fractalNoise"
-          baseFrequency="0.011"
-          numOctaves="2"
-          seed="7"
-          result="noise"
-        />
-        <feGaussianBlur in="noise" stdDeviation="2.5" result="soft" />
-        <feDisplacementMap
-          in="SourceGraphic"
-          in2="soft"
-          scale="30"
-          xChannelSelector="R"
-          yChannelSelector="G"
-        />
-      </filter>
-    </defs>
-  </svg>
-  <div class="qk-wash"></div>
+{#if soft}
   <div class="qk-shell">
     {@render topBar()}
     <main class="qk-main">
