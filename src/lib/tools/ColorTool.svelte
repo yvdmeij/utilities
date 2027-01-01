@@ -11,16 +11,17 @@
 
   const brand = ['#A9503B', '#CE8A52', '#E6E0D2', '#91A38D', '#5E7B8E', '#41506E', '#2C2D35', '#CBB9A4'];
 
+  // The Soft palette from soft.css: terracotta, then the light and dark theme neutrals.
   const softSwatches = [
-    '#FF6D29',
-    '#FF8A52',
-    '#C94A12',
-    '#453027',
-    '#2A1F1C',
-    '#161316',
-    '#BABABA',
-    '#E4E2E1',
-    '#FFFFFF',
+    '#B57963',
+    '#D4A694',
+    '#8D5744',
+    '#574A41',
+    '#EEE6DD',
+    '#F7F2EC',
+    '#DCDEE0',
+    '#A8ABAF',
+    '#1A1B1D',
   ];
 
   type Mode = 'manual' | 'image';
@@ -34,7 +35,7 @@
   // Magnifier canvas size in CSS/HTML pixels — each cell is MAG_SIZE/CELLS px wide
   const MAG_SIZE = 165;
 
-  let hex = $state(design.current === 'soft' ? '#FF6D29' : '#B49A78');
+  let hex = $state(design.current === 'soft' ? '#B57963' : '#B49A78');
   let mode = $state<Mode>('manual');
   let imageLoaded = $state(false);
   let hoverHex = $state<string | null>(null);

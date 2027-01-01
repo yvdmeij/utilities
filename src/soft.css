@@ -38,6 +38,7 @@
   --ink-2: #6d6056;
   --ink-3: #6f6158;
   --sep: rgb(92 68 52 / 0.13);
+  --outline: rgb(92 68 52 / 0.25);
   --fill-2: rgb(92 68 52 / 0.13);
   --accent-ink: #8d5744;
   --tint: rgb(181 121 99 / 0.22);
@@ -54,20 +55,21 @@
 /* --- Dark theme --- */
 [data-theme="dark"] {
   color-scheme: dark;
-  --wash: #2b3034;
-  --well: #212528;
-  --ink: #dde1e3;
+  --wash: #1a1b1d;
+  --well: #121315;
+  --ink: #dcdee0;
   --ink-big: var(--ink);
-  --ink-2: #a9b0b4;
-  --ink-3: #949da2;
+  --ink-2: #a8abaf;
+  --ink-3: #92969a;
   --sep: rgb(255 255 255 / 0.07);
+  --outline: rgb(255 255 255 / 0.2);
   --fill-2: rgb(0 0 0 / 0.34);
   --accent-ink: #d4a694;
   --tint: rgb(189 134 113 / 0.25);
   --danger: #ff8a75;
-  --hi: #32383d;
-  --lo: #252a2d;
-  --shade: rgb(0 0 0 / 0.38);
+  --hi: #232427;
+  --lo: #161719;
+  --shade: rgb(0 0 0 / 0.55);
   --light: rgb(255 255 255 / 0.06);
   --edge: rgb(255 255 255 / 0.04);
   --float: 0 24px 56px -14px rgb(0 0 0 / 0.65);
@@ -681,7 +683,7 @@ input.qk-list-val:focus {
   align-items: flex-end;
   justify-content: flex-end;
   padding: 14px;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.07);
+  box-shadow: inset 0 0 0 1px var(--outline);
   transition: background 0.3s;
 }
 .qk-pick {
@@ -705,7 +707,7 @@ input.qk-list-val:focus {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  box-shadow: inset 0 0 0 1px var(--outline);
   transition:
     transform 0.2s var(--ease),
     box-shadow 0.2s;
@@ -722,7 +724,7 @@ input.qk-list-val:focus {
   width: 30px;
   height: 30px;
   border-radius: 10px;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  box-shadow: inset 0 0 0 1px var(--outline);
 }
 .qk-drop {
   display: flex;
