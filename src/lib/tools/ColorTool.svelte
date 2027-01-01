@@ -3,15 +3,15 @@
   import { t } from '../i18n.svelte';
   import { copy } from '../toast';
   import Segmented from '../components/Segmented.svelte';
-  import Seg from '../components/glass/Seg.svelte';
-  import ToolPage from '../components/glass/ToolPage.svelte';
+  import Seg from '../components/soft/Seg.svelte';
+  import ToolPage from '../components/soft/ToolPage.svelte';
   import { design } from '../design.svelte';
 
   let { onBack }: { onBack: () => void } = $props();
 
   const brand = ['#A9503B', '#CE8A52', '#E6E0D2', '#91A38D', '#5E7B8E', '#41506E', '#2C2D35', '#CBB9A4'];
 
-  const glassSwatches = [
+  const softSwatches = [
     '#FF6D29',
     '#FF8A52',
     '#C94A12',
@@ -34,7 +34,7 @@
   // Magnifier canvas size in CSS/HTML pixels — each cell is MAG_SIZE/CELLS px wide
   const MAG_SIZE = 165;
 
-  let hex = $state(design.current === 'glass' ? '#FF6D29' : '#B49A78');
+  let hex = $state(design.current === 'soft' ? '#FF6D29' : '#B49A78');
   let mode = $state<Mode>('manual');
   let imageLoaded = $state(false);
   let hoverHex = $state<string | null>(null);
@@ -415,7 +415,7 @@
   }
 </script>
 
-{#if design.current === 'glass'}
+{#if design.current === 'soft'}
   <ToolPage {onBack} eyebrow={t('eyebrow.inspect')} title={t('color.title')}>
     <div class="qk-card">
       <Seg options={modeOptions} value={mode} onChange={(v) => (mode = v)} />
@@ -429,7 +429,7 @@
         <div class="qk-field">
           <span class="qk-label">{t('color.swatches')}</span>
           <div class="qk-swatches">
-            {#each glassSwatches as c (c)}
+            {#each softSwatches as c (c)}
               <button
                 class="qk-swatch {c === hex.toUpperCase() ? 'on' : ''}"
                 style:background={c}

@@ -3,7 +3,7 @@
   import { DESIGNS, design, setDesign } from '../design.svelte';
   import { type MessageKey, t } from '../i18n.svelte';
   import { TOOLS, toolName } from '../tools';
-  import Seg from './glass/Seg.svelte';
+  import Seg from './soft/Seg.svelte';
   import Segmented from './Segmented.svelte';
 
   let {
@@ -43,7 +43,7 @@
   }
 </script>
 
-{#if design.current === 'glass'}
+{#if design.current === 'soft'}
   <div class="qk-pop-anchor">
     <button
       class="qk-ibtn qk-plus {open ? 'open' : ''}"
@@ -61,7 +61,7 @@
           <LayoutGrid size={17} strokeWidth={1.75} />{t('menu.allTools')}
         </button>
         {#each TOOLS as tool (tool.id)}
-          {@const Icon = tool.glassIcon}
+          {@const Icon = tool.softIcon}
           <button class="qk-nav-item {active === tool.id ? 'on' : ''}" onclick={() => go(tool.id)}>
             <Icon size={17} strokeWidth={1.75} />{toolName(tool.id)}
           </button>

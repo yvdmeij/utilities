@@ -1,24 +1,25 @@
 import paperCss from '../app.css?inline';
-import glassCss from '../glass.css?inline';
+import softCss from '../soft.css?inline';
 
-export type Design = 'glass' | 'paper';
+export type Design = 'soft' | 'paper';
 
-export const DESIGNS: Design[] = ['glass', 'paper'];
+export const DESIGNS: Design[] = ['soft', 'paper'];
 
 const DESIGN_KEY = 'quietkit:design';
 const STYLESHEETS: Record<Design, string> = {
-  glass: glassCss,
+  soft: softCss,
   paper: paperCss,
 };
 
 function readDesign(): Design {
   try {
     const stored = localStorage.getItem(DESIGN_KEY);
-    if (stored === 'glass' || stored === 'paper') return stored;
+    if (stored === 'soft' || stored === 'paper') return stored;
   } catch {
     // Storage unavailable (private mode) — fall back to the default design.
   }
-  return 'glass';
+  // Also reached by browsers that stored 'glass', the former id of the soft design.
+  return 'soft';
 }
 
 export const design = $state<{ current: Design }>({ current: readDesign() });
@@ -44,28 +45,3 @@ export function setDesign(d: Design): void {
 }
 
 apply(design.current);
-
-// Chromium-only progressive enhancement: the glass refraction filter.
-const brands = (
-  navigator as Navigator & { userAgentData?: { brands?: { brand: string }[] } }
-).userAgentData?.brands;
-document.documentElement.dataset.refract = brands?.some((b) =>
-  /Chromium/.test(b.brand),
-)
-  ? 'on'
-  : 'off';
-
-// The glass specular highlight follows the pointer: one document-level listener
-// writes the pointer position, relative to the hovered control, into --mx/--my.
-const SPECULAR =
-  '.qk-btn,.qk-swap,.qk-ibtn,.qk-search,.qk-seg,.qk-tile,.qk-menu,.qk-toast';
-document.addEventListener('pointermove', (e) => {
-  if (design.current !== 'glass') return;
-  const el = (e.target as Element | null)?.closest?.(
-    SPECULAR,
-  ) as HTMLElement | null;
-  if (!el) return;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-  el.style.setProperty('--my', `${e.clientY - r.top}px`);
-});

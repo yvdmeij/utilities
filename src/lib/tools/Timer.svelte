@@ -2,8 +2,8 @@
   import { ArrowLeft, Bell, Pause, Play, RotateCcw } from 'lucide-svelte';
   import Button from '../components/Button.svelte';
   import Segmented from '../components/Segmented.svelte';
-  import Seg from '../components/glass/Seg.svelte';
-  import ToolPage from '../components/glass/ToolPage.svelte';
+  import Seg from '../components/soft/Seg.svelte';
+  import ToolPage from '../components/soft/ToolPage.svelte';
   import { design } from '../design.svelte';
   import { t } from '../i18n.svelte';
   import { toast } from '../toast';
@@ -64,7 +64,7 @@
   const C = 2 * Math.PI * R;
 </script>
 
-{#if design.current === 'glass'}
+{#if design.current === 'soft'}
   <ToolPage {onBack} eyebrow={t('eyebrow.focus')} title={t('timer.title')}>
     <div class="qk-card qk-center" style="gap:32px">
       <Seg options={presets} value={total} onChange={pick} />

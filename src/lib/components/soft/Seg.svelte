@@ -14,7 +14,7 @@
   let moving = $state(false);
   let first = true;
 
-  // Measure the active option so the glass thumb can slide to it, and re-measure
+  // Measure the active option so the thumb can slide to it, and re-measure
   // whenever the track resizes (labels change with the language, too).
   $effect(() => {
     const el = track;

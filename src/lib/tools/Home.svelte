@@ -14,7 +14,7 @@
   );
 </script>
 
-{#if design.current === 'glass'}
+{#if design.current === 'soft'}
   <div class="qk-home">
     <div class="qk-home-head">
       <h1 class="qk-title">{t('home.title')}<span class="qk-title-b">{t('home.titleBold')}</span></h1>
@@ -27,7 +27,7 @@
     {:else}
       <div class="qk-tile-grid">
         {#each filtered as tool, i (tool.id)}
-          {@const Icon = tool.glassIcon}
+          {@const Icon = tool.softIcon}
           <button class="qk-tile" style:animation-delay="{i * 40}ms" onclick={() => onOpen(tool.id)}>
             <span class="qk-ico"><Icon size={21} strokeWidth={1.75} /></span>
             <span class="qk-tile-name">{toolName(tool.id)}</span>

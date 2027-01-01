@@ -11,7 +11,7 @@
   }
 </script>
 
-{#if design.current === 'glass'}
+{#if design.current === 'soft'}
   <div class="qk-pop-anchor">
     <button
       class="qk-ibtn {open ? 'open' : ''}"

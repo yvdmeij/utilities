@@ -1,7 +1,7 @@
 <script lang="ts">
   import { ArrowLeft, Clock, Copy, Eraser, X } from 'lucide-svelte';
   import Button from '../components/Button.svelte';
-  import ToolPage from '../components/glass/ToolPage.svelte';
+  import ToolPage from '../components/soft/ToolPage.svelte';
   import { design } from '../design.svelte';
   import { locale, t } from '../i18n.svelte';
   import { copy } from '../toast';
@@ -24,7 +24,7 @@
   ]);
 </script>
 
-{#if design.current === 'glass'}
+{#if design.current === 'soft'}
   <ToolPage {onBack} eyebrow={t('eyebrow.write')} title={t('counter.title')}>
     <div class="qk-stats">
       {#each stats as s (s.l)}

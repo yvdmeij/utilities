@@ -1,8 +1,8 @@
 <script lang="ts">
   import { ArrowLeft, Copy } from 'lucide-svelte';
   import Button from '../components/Button.svelte';
-  import Output from '../components/glass/Output.svelte';
-  import ToolPage from '../components/glass/ToolPage.svelte';
+  import Output from '../components/soft/Output.svelte';
+  import ToolPage from '../components/soft/ToolPage.svelte';
   import { design } from '../design.svelte';
   import { htmlToMarkdown } from '../htmlToMarkdown';
   import { t } from '../i18n.svelte';
@@ -14,7 +14,7 @@
   const out = $derived(html.trim() ? htmlToMarkdown(html) : '');
 </script>
 
-{#if design.current === 'glass'}
+{#if design.current === 'soft'}
   <ToolPage {onBack} eyebrow={t('eyebrow.convert')} title={t('html2md.title')}>
     <div class="qk-card">
       <label class="qk-field">
