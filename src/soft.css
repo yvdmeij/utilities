@@ -161,12 +161,18 @@ a:hover {
    Each state lists the same four shadows (outer dark and light, inner dark
    and light), so the browser can animate a surface from raised to pressed. */
 * {
-  --flat: 0 0 0 transparent, 0 0 0 transparent, inset 0 0 0 transparent, inset 0 0 0 transparent;
+  --flat:
+    0 0 0 transparent, 0 0 0 transparent, inset 0 0 0 transparent,
+    inset 0 0 0 transparent;
   --raised:
-    5px 5px 13px var(--shade), -4px -4px 10px var(--light), inset 1px 1px 1px var(--edge),
+    5px 5px 13px var(--shade), -4px -4px 10px var(--light), inset 1px 1px 1px var(
+      --edge
+    ),
     inset 0 0 0 transparent;
   --raised-sm:
-    3px 3px 7px var(--shade), -2px -2px 5px var(--light), inset 1px 1px 1px var(--edge),
+    3px 3px 7px var(--shade), -2px -2px 5px var(--light), inset 1px 1px 1px var(
+      --edge
+    ),
     inset 0 0 0 transparent;
   --pressed:
     0 0 0 transparent, 0 0 0 transparent, inset 3px 3px 6px var(--shade),
@@ -1183,9 +1189,15 @@ input.qk-list-val:focus {
 .qk-ibtn.on,
 .qk-ibtn.open,
 .qk-nav-item.on,
-:is(.qk-btn, .qk-swap, .qk-ibtn, .qk-chip, .qk-list-btn, .qk-guid, .qk-nav-item):active:not(
-    :disabled
-  ) {
+:is(
+  .qk-btn,
+  .qk-swap,
+  .qk-ibtn,
+  .qk-chip,
+  .qk-list-btn,
+  .qk-guid,
+  .qk-nav-item
+):active:not(:disabled) {
   --s1: var(--well);
   --s2: var(--well);
   box-shadow: var(--pressed);
@@ -1198,9 +1210,15 @@ input.qk-list-val:focus {
 }
 /* Touch screens keep :hover after a tap, so only real pointers get it. */
 @media (hover: hover) {
-  :is(.qk-btn, .qk-swap, .qk-ibtn, .qk-chip, .qk-list-btn, .qk-guid, .qk-nav-item):hover:not(
-      :disabled
-    ) {
+  :is(
+    .qk-btn,
+    .qk-swap,
+    .qk-ibtn,
+    .qk-chip,
+    .qk-list-btn,
+    .qk-guid,
+    .qk-nav-item
+  ):hover:not(:disabled) {
     --s1: var(--well);
     --s2: var(--well);
     box-shadow: var(--pressed);
